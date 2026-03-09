@@ -1,0 +1,1100 @@
+<!doctype html>
+<html lang="pt-br" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dossiê Técnico Verena</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <style>
+        .font-heading { font-family: 'Playfair Display', Georgia, serif; }
+        .font-body { font-family: 'Source Sans 3', system-ui, sans-serif; }
+        
+        .tech-card { 
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .tech-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        .tech-card:hover::before { left: 100%; }
+        .tech-card:hover { 
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(16, 185, 129, 0.15);
+        }
+        
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.3s ease; }
+        .faq-answer.open { max-height: 500px; }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            50% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+        }
+        
+        .animate-in { animation: fadeInUp 0.6s ease forwards; }
+        .delay-1 { animation-delay: 0.1s; opacity: 0; }
+        .delay-2 { animation-delay: 0.2s; opacity: 0; }
+        .delay-3 { animation-delay: 0.3s; opacity: 0; }
+        .delay-4 { animation-delay: 0.4s; opacity: 0; }
+        
+        .slide-left { animation: slideInLeft 0.6s ease forwards; }
+        .slide-right { animation: slideInRight 0.6s ease forwards; }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #047857 0%, #059669 25%, #10b981 50%, #14b8a6 75%, #0d9488 100%);
+            background-size: 400% 400%;
+            animation: gradient-shift 8s ease infinite;
+        }
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .glow-icon { animation: pulse-glow 2s infinite; }
+        
+        .sticky-nav {
+            backdrop-filter: blur(10px);
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .section-title {
+            position: relative;
+            display: inline-block;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #10b981, #14b8a6);
+            animation: underline 0.8s ease forwards;
+        }
+        @keyframes underline {
+            to { width: 100%; }
+        }
+        
+        .card-container {
+            display: grid;
+            gap: 1.5rem;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-gradient { background-size: 300% 300%; }
+            .tech-card:hover { transform: translateY(-2px) scale(1.01); }
+        }
+    </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full font-body bg-slate-50 text-slate-800 overflow-auto">
+  <div id="app-wrapper" class="min-h-full w-full">
+   <!-- Header Hero -->
+   <header class="hero-gradient text-white relative overflow-hidden min-h-screen md:min-h-[600px] flex items-center justify-center px-6 py-20">
+    <!-- Background decoration -->
+    <div class="absolute inset-0 opacity-20">
+     <div class="absolute top-20 left-10 w-72 h-72 bg-white rounded-full mix-blend-multiply filter blur-3xl animate-pulse"></div>
+     <div class="absolute -bottom-8 right-10 w-72 h-72 bg-white rounded-full mix-blend-multiply filter blur-3xl animate-pulse" style="animation-delay: 2s;"></div>
+     <div class="absolute top-1/2 left-1/2 w-72 h-72 bg-white rounded-full mix-blend-multiply filter blur-3xl animate-pulse" style="animation-delay: 4s;"></div>
+    </div>
+    <div class="max-w-4xl mx-auto relative z-10 text-center">
+     <div class="flex items-center justify-center gap-3 mb-6 animate-in slide-left">
+      <div class="w-14 h-14 bg-white/20 rounded-2xl flex items-center justify-center backdrop-blur glow-icon border border-white/30 transition-all hover:bg-white/30">
+       <svg class="w-8 h-8" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+       </svg>
+      </div><span class="text-white/90 text-sm font-medium tracking-widest uppercase backdrop-blur px-4 py-2 rounded-full bg-white/10 border border-white/20">Documentação Técnica</span>
+     </div>
+     <h1 id="main-title" class="font-heading text-5xl md:text-6xl lg:text-7xl font-bold mb-6 animate-in delay-1 leading-tight">Verena: Anatomia Digital</h1>
+     <div class="w-24 h-1 bg-gradient-to-r from-white/0 via-white to-white/0 mx-auto mb-8 animate-in delay-2"></div>
+     <p id="subtitle" class="text-white/95 text-xl md:text-2xl max-w-3xl mx-auto animate-in delay-3 leading-relaxed font-light">Este guia resume os fundamentos tecnológicos do projeto para suporte em reuniões de alta gestão.</p>
+     <div class="flex gap-4 justify-center mt-10 animate-in delay-4 flex-wrap">
+      <button onclick="scrollToSection('conceitos')" class="px-8 py-3 bg-white text-emerald-700 rounded-xl font-semibold hover:bg-white/90 transition-all hover:shadow-lg hover:-translate-y-1"> Explorar Conteúdo </button> <button onclick="scrollToSection('faq')" class="px-8 py-3 bg-white/20 text-white rounded-xl font-semibold hover:bg-white/30 transition-all backdrop-blur border border-white/30"> Perguntas Frequentes </button> <button onclick="openNotesModal()" class="px-8 py-3 bg-yellow-300/90 text-slate-800 rounded-xl font-semibold hover:bg-yellow-300 transition-all hover:shadow-lg hover:-translate-y-1 backdrop-blur border border-yellow-400"> 📝 Anotações </button> <button onclick="printToPDF()" class="px-8 py-3 bg-blue-400/90 text-white rounded-xl font-semibold hover:bg-blue-400 transition-all hover:shadow-lg hover:-translate-y-1 backdrop-blur border border-blue-500"> 📄 Imprimir PDF </button>
+     </div>
+    </div><!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+     <svg class="w-6 h-6 text-white/60" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+     </svg>
+    </div>
+   </header><!-- Navigation Tabs -->
+   <nav class="sticky top-0 bg-white border-b border-slate-200 shadow-sm z-10">
+    <div class="max-w-4xl mx-auto px-6">
+     <div class="flex gap-1 overflow-x-auto py-2" id="nav-tabs">
+      <button onclick="scrollToSection('conceitos')" class="nav-tab px-4 py-2 text-sm font-medium rounded-lg whitespace-nowrap transition-all hover:bg-emerald-50 text-slate-600 hover:text-emerald-700"> 📚 Conceitos </button> <button onclick="scrollToSection('backend')" class="nav-tab px-4 py-2 text-sm font-medium rounded-lg whitespace-nowrap transition-all hover:bg-emerald-50 text-slate-600 hover:text-emerald-700"> 🧠 Back-end </button> <button onclick="scrollToSection('legal')" class="nav-tab px-4 py-2 text-sm font-medium rounded-lg whitespace-nowrap transition-all hover:bg-emerald-50 text-slate-600 hover:text-emerald-700"> ⚖️ Legal </button> <button onclick="scrollToSection('stack')" class="nav-tab px-4 py-2 text-sm font-medium rounded-lg whitespace-nowrap transition-all hover:bg-emerald-50 text-slate-600 hover:text-emerald-700"> ⚡ Stack </button> <button onclick="scrollToSection('faq')" class="nav-tab px-4 py-2 text-sm font-medium rounded-lg whitespace-nowrap transition-all hover:bg-emerald-50 text-slate-600 hover:text-emerald-700"> 💬 FAQ </button>
+     </div>
+    </div>
+   </nav><!-- Main Content -->
+   <main class="max-w-4xl mx-auto px-6 py-10">
+    <!-- Section 1: Conceitos -->
+    <section id="conceitos" class="mb-20 scroll-mt-20">
+     <div class="mb-12 animate-in slide-left">
+      <h2 class="section-title font-heading text-4xl md:text-5xl font-bold text-slate-800 mb-4 flex items-center gap-4">
+       <div class="w-12 h-12 bg-gradient-to-br from-emerald-400 to-emerald-600 rounded-xl flex items-center justify-center text-2xl">
+        📚
+       </div> Conceitos Fundamentais</h2>
+      <p class="text-slate-600 text-lg mt-6">Entenda as tecnologias que formam a base do projeto</p>
+     </div>
+     <div class="card-container grid md:grid-cols-2 lg:grid-cols-3">
+      <!-- Software -->
+      <div class="tech-card bg-white rounded-2xl p-6 border border-slate-200 shadow-lg hover:shadow-2xl">
+       <div class="flex items-center gap-4 mb-4">
+        <div class="w-14 h-14 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center flex-shrink-0">
+         <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+         </svg>
+        </div>
+        <h3 class="font-semibold text-lg text-slate-800">Software</h3>
+       </div>
+       <p class="text-slate-600 leading-relaxed mb-3">É o conjunto de instruções lógicas que dizem ao hardware o que fazer. <span class="text-emerald-700 font-medium">Um artefato educacional robusto e juridicamente seguro</span>.</p>
+       <div class="bg-blue-50 rounded-lg p-3 border border-blue-100">
+        <p class="text-sm text-blue-900"><strong>Em termos simples:</strong> Como um receita de bolo que o computador segue passo a passo para funcionar.</p>
+       </div>
+      </div><!-- Python -->
+      <div class="tech-card bg-white rounded-2xl p-6 border border-slate-200 shadow-lg hover:shadow-2xl">
+       <div class="flex items-center gap-4 mb-4">
+        <div class="w-14 h-14 bg-gradient-to-br from-yellow-400 to-blue-500 rounded-xl flex items-center justify-center flex-shrink-0">
+         <svg class="w-7 h-7 text-white" viewbox="0 0 24 24" fill="currentColor">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z" />
+         </svg>
+        </div>
+        <h3 class="font-semibold text-lg text-slate-800">Python 3.12</h3>
+       </div>
+       <p class="text-slate-600 leading-relaxed mb-3">Linguagem de programação de alto nível. <span class="text-emerald-700 font-medium">O "cérebro" do back-end</span>.</p>
+       <div class="bg-yellow-50 rounded-lg p-3 border border-yellow-100">
+        <p class="text-sm text-yellow-900"><strong>Em termos simples:</strong> A língua que os programadores usam para falar com o computador nos bastidores.</p>
+       </div>
+      </div><!-- HTML/CSS/JS -->
+      <div class="tech-card bg-white rounded-2xl p-6 border border-slate-200 shadow-lg hover:shadow-2xl">
+       <div class="flex items-center gap-4 mb-4">
+        <div class="w-14 h-14 bg-gradient-to-br from-orange-500 to-pink-500 rounded-xl flex items-center justify-center flex-shrink-0">
+         <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+         </svg>
+        </div>
+        <h3 class="font-semibold text-lg text-slate-800">HTML/CSS/JS</h3>
+       </div>
+       <p class="text-slate-600 leading-relaxed mb-3">Esqueleto, estética e interatividade. <span class="text-emerald-700 font-medium">Interface amigável</span>.</p>
+       <div class="bg-orange-50 rounded-lg p-3 border border-orange-100">
+        <p class="text-sm text-orange-900"><strong>Em termos simples:</strong> HTML é a estrutura, CSS é a aparência bonita, e JavaScript faz tudo funcionar quando você clica.</p>
+       </div>
+      </div><!-- Flask -->
+      <div class="tech-card bg-white rounded-2xl p-6 border border-slate-200 shadow-lg hover:shadow-2xl">
+       <div class="flex items-center gap-4 mb-4">
+        <div class="w-14 h-14 bg-gradient-to-br from-slate-700 to-slate-900 rounded-xl flex items-center justify-center flex-shrink-0">
+         <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+         </svg>
+        </div>
+        <h3 class="font-semibold text-lg text-slate-800">Flask</h3>
+       </div>
+       <p class="text-slate-600 leading-relaxed mb-3"><span class="text-emerald-700 font-medium">Micro-framework para gerenciar rotas e comunicação segura</span>.</p>
+       <div class="bg-slate-100 rounded-lg p-3 border border-slate-300">
+        <p class="text-sm text-slate-700"><strong>Em termos simples:</strong> Ferramenta que organiza as mensagens entre você e o sistema, como um gerenciador de correspondência.</p>
+       </div>
+      </div><!-- GitHub -->
+      <div class="tech-card bg-white rounded-2xl p-6 border border-slate-200 shadow-lg hover:shadow-2xl">
+       <div class="flex items-center gap-4 mb-4">
+        <div class="w-14 h-14 bg-gradient-to-br from-gray-800 to-black rounded-xl flex items-center justify-center flex-shrink-0">
+         <svg class="w-7 h-7 text-white" fill="currentColor" viewbox="0 0 24 24">
+          <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+         </svg>
+        </div>
+        <h3 class="font-semibold text-lg text-slate-800">GitHub</h3>
+       </div>
+       <p class="text-slate-600 leading-relaxed mb-3">Plataforma de versionamento. <span class="text-emerald-700 font-medium">"Cartório digital" com rastreabilidade</span>.</p>
+       <div class="bg-gray-100 rounded-lg p-3 border border-gray-300">
+        <p class="text-sm text-gray-700"><strong>Em termos simples:</strong> Como um histórico do Google Docs, mas para código. Você vê quem mudou o quê e quando.</p>
+       </div>
+      </div><!-- Render -->
+      <div class="tech-card bg-white rounded-2xl p-6 border border-slate-200 shadow-lg hover:shadow-2xl">
+       <div class="flex items-center gap-4 mb-4">
+        <div class="w-14 h-14 bg-gradient-to-br from-purple-500 to-indigo-600 rounded-xl flex items-center justify-center flex-shrink-0">
+         <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+         </svg>
+        </div>
+        <h3 class="font-semibold text-lg text-slate-800">Render</h3>
+       </div>
+       <p class="text-slate-600 leading-relaxed mb-3"><span class="text-emerald-700 font-medium">Nuvem com disponibilidade 24/7 via HTTPS seguro</span>.</p>
+       <div class="bg-purple-50 rounded-lg p-3 border border-purple-100">
+        <p class="text-sm text-purple-900"><strong>Em termos simples:</strong> É como alugar um servidor na nuvem que deixa a Verena sempre disponível, mesmo de madrugada.</p>
+       </div>
+      </div>
+     </div>
+    </section><!-- Section 1.5: Backend Explanation -->
+    <section id="backend" class="mb-20 scroll-mt-20">
+     <div class="mb-12 animate-in slide-left">
+      <h2 class="section-title font-heading text-4xl md:text-5xl font-bold text-slate-800 mb-4 flex items-center gap-4">
+       <div class="w-12 h-12 bg-gradient-to-br from-blue-400 to-blue-600 rounded-xl flex items-center justify-center text-2xl">
+        🧠
+       </div> O Cérebro da Verena</h2>
+      <p class="text-slate-600 text-lg mt-6">Como o back-end processa suas perguntas</p>
+     </div><!-- Backend Flow -->
+     <div class="bg-gradient-to-br from-slate-900 to-slate-800 rounded-2xl p-8 mb-8 overflow-hidden">
+      <div class="space-y-6"><!-- Step 1 -->
+       <div class="flex gap-4 animate-in delay-1" style="animation-delay: 0.1s;">
+        <div class="flex-shrink-0">
+         <div class="flex items-center justify-center h-12 w-12 rounded-md bg-blue-500 text-white font-semibold">
+          1
+         </div>
+        </div>
+        <div class="flex-grow">
+         <h4 class="text-white font-semibold mb-2">📥 RECEBER</h4>
+         <p class="text-slate-300">Python aguarda sua pergunta ou foto do exame. O servidor Flask fica atento 24/7.</p>
+        </div>
+       </div><!-- Step 2 -->
+       <div class="flex gap-4 animate-in delay-2" style="animation-delay: 0.2s;">
+        <div class="flex-shrink-0">
+         <div class="flex items-center justify-center h-12 w-12 rounded-md bg-purple-500 text-white font-semibold">
+          2
+         </div>
+        </div>
+        <div class="flex-grow">
+         <h4 class="text-white font-semibold mb-2">🔗 CONECTAR</h4>
+         <p class="text-slate-300">Python se conecta à IA Gemini 2.0 Flash usando <span class="text-emerald-400 font-medium">chaves de segurança protegidas</span> (variáveis de ambiente).</p>
+        </div>
+       </div><!-- Step 3 -->
+       <div class="flex gap-4 animate-in delay-3" style="animation-delay: 0.3s;">
+        <div class="flex-shrink-0">
+         <div class="flex items-center justify-center h-12 w-12 rounded-md bg-red-500 text-white font-semibold">
+          3
+         </div>
+        </div>
+        <div class="flex-grow">
+         <h4 class="text-white font-semibold mb-2">🛡️ FILTRAR (Parte Crítica)</h4>
+         <p class="text-slate-300">Python verifica se a resposta segue normas da <span class="text-emerald-400 font-medium">ANVISA e SBGG</span>. Rejeita tentativas de prescrição ou diagnóstico.</p>
+        </div>
+       </div><!-- Step 4 -->
+       <div class="flex gap-4 animate-in delay-4" style="animation-delay: 0.4s;">
+        <div class="flex-shrink-0">
+         <div class="flex items-center justify-center h-12 w-12 rounded-md bg-green-500 text-white font-semibold">
+          4
+         </div>
+        </div>
+        <div class="flex-grow">
+         <h4 class="text-white font-semibold mb-2">📖 EXPLICAR</h4>
+         <p class="text-slate-300">Se aprovado, gera explicação baseada em <span class="text-emerald-400 font-medium">Neurociência e Estatuto do Idoso</span>.</p>
+        </div>
+       </div>
+      </div>
+     </div><!-- Code Example -->
+     <div class="bg-slate-100 rounded-2xl p-6 border-2 border-slate-200">
+      <h3 class="font-semibold text-slate-800 mb-4 flex items-center gap-2">
+       <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+       </svg> Pseudocódigo do Processamento</h3>
+      <div class="bg-slate-900 rounded-xl p-4 overflow-x-auto font-mono text-sm text-emerald-400 leading-relaxed">
+       <pre class="text-emerald-400 select-all"><span class="text-blue-400">def</span> processar_pergunta_verena(pergunta, imagem_exame<span class="text-yellow-400">=</span><span class="text-purple-400">None</span>):
+    <span class="text-slate-500"># 1. RECEBER a informação</span>
+    entrada <span class="text-yellow-400">=</span> {<span class="text-yellow-400">"texto"</span>: pergunta, <span class="text-yellow-400">"imagem"</span>: imagem_exame}
+    
+    <span class="text-slate-500"># 2. CONECTAR com Gemini (chaves seguras)</span>
+    resposta_ia <span class="text-yellow-400">=</span> conectar_gemini(entrada)
+    
+    <span class="text-slate-500"># 3. FILTRAR por segurança</span>
+    <span class="text-blue-400">if</span> <span class="text-yellow-400">"receitar"</span> <span class="text-purple-400">in</span> resposta_ia:
+        <span class="text-blue-400">return</span> <span class="text-yellow-400">"❌ Erro: Consulte um médico"</span>
+    
+    <span class="text-slate-500"># 4. EXPLICAR com segurança</span>
+    explicacao <span class="text-yellow-400">=</span> gerar_explicacao_educativa(resposta_ia)
+    <span class="text-blue-400">return</span> explicacao</pre>
+      </div>
+     </div><!-- Key Security Features -->
+     <div class="grid md:grid-cols-2 gap-4 mt-8">
+      <div class="bg-emerald-50 border-l-4 border-emerald-500 rounded-lg p-5">
+       <h4 class="font-semibold text-emerald-900 mb-2">🔐 Segurança em Primeiro Lugar</h4>
+       <p class="text-emerald-800 text-sm">Chaves de API armazenadas em variáveis de ambiente, nunca expostas no código público.</p>
+      </div>
+      <div class="bg-blue-50 border-l-4 border-blue-500 rounded-lg p-5">
+       <h4 class="font-semibold text-blue-900 mb-2">⚖️ Conformidade Regulatória</h4>
+       <p class="text-blue-800 text-sm">Cada resposta passa por filtros ANVISA e respeita o Estatuto do Idoso.</p>
+      </div>
+      <div class="bg-purple-50 border-l-4 border-purple-500 rounded-lg p-5">
+       <h4 class="font-semibold text-purple-900 mb-2">🚀 Processamento em Tempo Real</h4>
+       <p class="text-purple-800 text-sm">Respostas geradas instantaneamente com IA multimodal (Gemini 2.0 Flash).</p>
+      </div>
+      <div class="bg-orange-50 border-l-4 border-orange-500 rounded-lg p-5">
+       <h4 class="font-semibold text-orange-900 mb-2">📱 Acesso Universal</h4>
+       <p class="text-orange-800 text-sm">PWA funciona em qualquer dispositivo, até offline parcial.</p>
+      </div>
+     </div>
+    </section><!-- Section 1.6: Legal & Compliance -->
+    <section id="legal" class="mb-20 scroll-mt-20">
+     <div class="mb-12 animate-in slide-left">
+      <h2 class="section-title font-heading text-4xl md:text-5xl font-bold text-slate-800 mb-4 flex items-center gap-4">
+       <div class="w-12 h-12 bg-gradient-to-br from-red-400 to-red-600 rounded-xl flex items-center justify-center text-2xl">
+        ⚖️
+       </div><span id="legal-section-title">Dimensão Jurídica da Verena</span></h2>
+      <p id="legal-section-subtitle" class="text-slate-600 text-lg mt-6">Como o código protege direitos fundamentais e previne violações legais</p>
+     </div><!-- Legal Foundation -->
+     <div class="bg-gradient-to-br from-red-50 to-pink-50 rounded-2xl p-8 border-2 border-red-200 mb-8">
+      <h3 class="font-semibold text-red-900 text-lg mb-6 flex items-center gap-3">
+       <svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24">
+        <path d="M13 6a1 1 0 11-2 0 1 1 0 012 0zM13 12a1 1 0 11-2 0 1 1 0 012 0zM13 18a1 1 0 11-2 0 1 1 0 012 0z" />
+       </svg> O Python como "Juiz" do Ordenamento Jurídico Brasileiro</h3>
+      <div class="space-y-4">
+       <div class="bg-white rounded-lg p-4 border-l-4 border-red-500">
+        <h4 class="font-semibold text-red-900 mb-2">🛡️ Filtragem de Direitos (Art. 4º do Estatuto da Pessoa Idosa)</h4>
+        <p class="text-red-800 text-sm">O sistema identifica automaticamente situações de negligência, maus-tratos, retenção de documentos ou violência simbólica contra idosos e orienta com base na legislação vigente.</p>
+        <div class="bg-slate-900 rounded mt-3 p-3 font-mono text-xs text-emerald-400 overflow-x-auto">
+         <pre><span class="text-yellow-400">if</span> <span class="text-yellow-400">"reter documento"</span> <span class="text-purple-400">in</span> relato:
+    <span class="text-blue-400">return</span> <span class="text-yellow-400">"🚨 VIOLAÇÃO: Procure o MP"</span></pre>
+        </div>
+       </div>
+       <div class="bg-white rounded-lg p-4 border-l-4 border-orange-500">
+        <h4 class="font-semibold text-orange-900 mb-2">⚠️ Prevenção de Ilegalidades (ANVISA + Conselho Federal de Medicina)</h4>
+        <p class="text-orange-800 text-sm">O código é programado para impedir exercício ilegal da medicina, prescrição não autorizada de fármacos e violações da lei sanitária. Cada resposta passa por filtro de conformidade.</p>
+        <div class="bg-slate-900 rounded mt-3 p-3 font-mono text-xs text-emerald-400 overflow-x-auto">
+         <pre><span class="text-yellow-400">if</span> <span class="text-yellow-400">"receitar"</span> <span class="text-purple-400">in</span> resposta_ia:
+    <span class="text-blue-400">return</span> <span class="text-yellow-400">"⛔ Consulte um médico"</span></pre>
+        </div>
+       </div>
+       <div class="bg-white rounded-lg p-4 border-l-4 border-purple-500">
+        <h4 class="font-semibold text-purple-900 mb-2">🔐 Conformidade com LGPD (Lei nº 13.709/2018)</h4>
+        <p class="text-purple-800 text-sm">A arquitetura garante que dados pessoais e sensíveis (como exames médicos) respeitem a Lei Geral de Proteção de Dados: armazenamento seguro, criptografia ponta-a-ponta e não-persistência de informações sensíveis.</p>
+       </div>
+       <div class="bg-white rounded-lg p-4 border-l-4 border-blue-500">
+        <h4 class="font-semibold text-blue-900 mb-2">📋 Atribuição de Responsabilidades (Estatuto da Pessoa Idosa)</h4>
+        <p class="text-blue-800 text-sm">O sistema orienta claramente que a responsabilidade de cuidado é da família, da sociedade e do Estado. Cada alerta inclui direcionamento para órgãos competentes (MP, Disque 100, Judiciário).</p>
+       </div>
+      </div>
+     </div><!-- Strategic Legal Questions -->
+     <div class="mb-8">
+      <h3 class="font-semibold text-slate-800 text-lg mb-4 flex items-center gap-3">
+       <svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+       </svg> Perguntas Jurídicas Estratégicas para a Reunião</h3>
+      <div class="space-y-3">
+       <!-- Q1 -->
+       <div class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+        <button onclick="toggleLegalFaq(this)" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-red-50 transition-colors"> <span class="font-semibold text-slate-800 pr-4">Como a Verena protege a UEM de processos judiciais?</span>
+         <svg class="w-5 h-5 text-slate-400 flex-shrink-0 legal-icon transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+         </svg></button>
+        <div class="faq-answer px-5 pb-0">
+         <div class="pb-4 pt-0 border-t border-slate-100">
+          <p class="text-slate-600 italic pt-4">"A Verena foi construída sobre um eixo jurídico rigoroso. Ela atua como ferramenta de apoio à autonomia informada do idoso, mas possui travas automáticas que vedam diagnósticos, prescrições ou condutas clínicas, conforme a legislação sanitária e o Código Civil Brasileiro. A universidade é protegida porque o sistema: (1) deixa claro seu caráter educativo; (2) rejeita automaticamente solicitações ilegais; (3) documenta cada interação; (4) respeita LGPD e direitos fundamentais."</p>
+         </div>
+        </div>
+       </div><!-- Q2 -->
+       <div class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+        <button onclick="toggleLegalFaq(this)" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-red-50 transition-colors"> <span class="font-semibold text-slate-800 pr-4">O que a Verena diz sobre a responsabilidade da família?</span>
+         <svg class="w-5 h-5 text-slate-400 flex-shrink-0 legal-icon transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+         </svg></button>
+        <div class="faq-answer px-5 pb-0">
+         <div class="pb-4 pt-0 border-t border-slate-100">
+          <p class="text-slate-600 italic pt-4">"O código incorpora o marco normativo do Estatuto da Pessoa Idosa que atribui à família, à sociedade e ao Estado o dever de garantir condições seguras de cuidado. A Verena ajuda a prevenir a violência simbólica e institucional contra o idoso orientando famílias e cuidadores sobre direitos. Quando detecta situações de negligência, recomenda contato com o Ministério Público ou órgãos de proteção."</p>
+         </div>
+        </div>
+       </div><!-- Q3 -->
+       <div class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+        <button onclick="toggleLegalFaq(this)" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-red-50 transition-colors"> <span class="font-semibold text-slate-800 pr-4">Por que usar o Estatuto da Pessoa Idosa 2022 atualizado?</span>
+         <svg class="w-5 h-5 text-slate-400 flex-shrink-0 legal-icon transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+         </svg></button>
+        <div class="faq-answer px-5 pb-0">
+         <div class="pb-4 pt-0 border-t border-slate-100">
+          <p class="text-slate-600 italic pt-4">"A Verena precisa refletir o ordenamento jurídico vigente para garantir que o idoso tenha acesso ao atendimento prioritário, à dignidade e à autonomia informada, conforme consolidado pelas atualizações legislativas recentes. Usar legislação defasada seria negligência jurídica. O código implementa as normas 2022 para máxima proteção legal."</p>
+         </div>
+        </div>
+       </div><!-- Q4 -->
+       <div class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+        <button onclick="toggleLegalFaq(this)" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-red-50 transition-colors"> <span class="font-semibold text-slate-800 pr-4">Como a Verena evita responsabilidade civil por negligência?</span>
+         <svg class="w-5 h-5 text-slate-400 flex-shrink-0 legal-icon transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+         </svg></button>
+        <div class="faq-answer px-5 pb-0">
+         <div class="pb-4 pt-0 border-t border-slate-100">
+          <p class="text-slate-600 italic pt-4">"Cada resposta da Verena inclui disclaimers que delimitam seu caráter estritamente educativo. O sistema rejeita automaticamente pedidos de diagnóstico ou prescrição. Toda interação é registrada com timestamp (GitHub + logs). O código passa por auditoria permanente (open source no GitHub). Tudo isso cria uma cadeia robusta de evidências de que a universidade e a docente agiram com due diligence."</p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div><!-- Legal Protections Grid -->
+     <div class="grid md:grid-cols-2 gap-4">
+      <div class="bg-red-50 border-l-4 border-red-600 rounded-lg p-5">
+       <h4 class="font-semibold text-red-900 mb-2">📜 Responsabilidade Civil</h4>
+       <p class="text-red-800 text-sm">Sistema documentado, disclaimers claros, rejeição automática de ilegalidades = proteção institucional.</p>
+      </div>
+      <div class="bg-orange-50 border-l-4 border-orange-600 rounded-lg p-5">
+       <h4 class="font-semibold text-orange-900 mb-2">🏛️ Conformidade Regulatória</h4>
+       <p class="text-orange-800 text-sm">Respeita ANVISA, Conselho Federal de Medicina, SBGG, LGPD e Estatuto do Idoso.</p>
+      </div>
+      <div class="bg-purple-50 border-l-4 border-purple-600 rounded-lg p-5">
+       <h4 class="font-semibold text-purple-900 mb-2">🔎 Auditoria Científica</h4>
+       <p class="text-purple-800 text-sm">Código aberto no GitHub permite verificação independente por pares acadêmicos.</p>
+      </div>
+      <div class="bg-blue-50 border-l-4 border-blue-600 rounded-lg p-5">
+       <h4 class="font-semibold text-blue-900 mb-2">📋 Rastreabilidade Total</h4>
+       <p class="text-blue-800 text-sm">Cada alteração, cada resposta, cada decisão deixa rastro verificável no GitHub.</p>
+      </div>
+     </div>
+    </section><!-- Section 2: Stack Tecnológica -->
+    <section id="stack" class="mb-16">
+     <div class="flex items-center gap-3 mb-6">
+      <div class="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center">
+       <span class="text-xl">⚡</span>
+      </div>
+      <h2 class="font-heading text-2xl font-bold text-slate-800">O que a Verena utiliza (Stack Tecnológica)</h2>
+     </div>
+     <div class="bg-gradient-to-br from-emerald-50 to-teal-50 rounded-2xl p-6 border-2 border-emerald-200">
+      <div class="grid gap-4">
+       <!-- PWA -->
+       <div class="bg-white/80 backdrop-blur rounded-xl p-4 border border-emerald-100">
+        <div class="flex items-center gap-3">
+         <div class="w-10 h-10 bg-emerald-500 rounded-lg flex items-center justify-center">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+          </svg>
+         </div>
+         <div>
+          <h4 class="font-semibold text-slate-800">Arquitetura PWA</h4>
+          <p class="text-sm text-slate-600"><span class="text-emerald-700 font-medium">Funciona em qualquer dispositivo sem precisar baixar em lojas oficiais</span>.</p>
+         </div>
+        </div>
+       </div><!-- IA Generativa -->
+       <div class="bg-white/80 backdrop-blur rounded-xl p-4 border border-emerald-100">
+        <div class="flex items-center gap-3">
+         <div class="w-10 h-10 bg-emerald-500 rounded-lg flex items-center justify-center">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+          </svg>
+         </div>
+         <div>
+          <h4 class="font-semibold text-slate-800">IA Generativa Multimodal</h4>
+          <p class="text-sm text-slate-600">Processa texto, imagem e áudio <span class="text-emerald-700 font-medium">(Gemini 2.0 Flash)</span>.</p>
+         </div>
+        </div>
+       </div><!-- OCR -->
+       <div class="bg-white/80 backdrop-blur rounded-xl p-4 border border-emerald-100">
+        <div class="flex items-center gap-3">
+         <div class="w-10 h-10 bg-emerald-500 rounded-lg flex items-center justify-center">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+          </svg>
+         </div>
+         <div>
+          <h4 class="font-semibold text-slate-800">OCR (Optical Character Recognition)</h4>
+          <p class="text-sm text-slate-600"><span class="text-emerald-700 font-medium">Tecnologia que "lê" fotos de exames e bulas</span>.</p>
+         </div>
+        </div>
+       </div><!-- Segurança -->
+       <div class="bg-white/80 backdrop-blur rounded-xl p-4 border border-emerald-100">
+        <div class="flex items-center gap-3">
+         <div class="w-10 h-10 bg-emerald-500 rounded-lg flex items-center justify-center">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+         </div>
+         <div>
+          <h4 class="font-semibold text-slate-800">Segurança (python-dotenv)</h4>
+          <p class="text-sm text-slate-600">Protege as chaves da API em variáveis de ambiente, <span class="text-emerald-700 font-medium">fora do código público</span>.</p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Section 3: FAQ -->
+    <section id="faq" class="mb-16">
+     <div class="flex items-center gap-3 mb-6">
+      <div class="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center">
+       <span class="text-xl">💬</span>
+      </div>
+      <h2 class="font-heading text-2xl font-bold text-slate-800">Simulado de Perguntas e Respostas</h2>
+     </div>
+     <p class="text-slate-600 mb-6">Perguntas frequentes de Auditores</p>
+     <div class="space-y-3" id="faq-container">
+      <!-- FAQ 1 -->
+      <div class="faq-item bg-white rounded-xl border border-slate-200 overflow-hidden">
+       <button onclick="toggleFaq(this)" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-50 transition-colors"> <span class="font-semibold text-slate-800 pr-4">1. Se o código está no GitHub, qualquer um pode hackear?</span>
+        <svg class="w-5 h-5 text-slate-400 flex-shrink-0 faq-icon transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+        </svg></button>
+       <div class="faq-answer px-5 pb-0">
+        <div class="pb-4 pt-0 border-t border-slate-100">
+         <p class="text-slate-600 italic pt-4">"Não. O código é aberto para auditoria científica, mas as chaves de segurança e os dados dos usuários são armazenados em variáveis de ambiente protegidas, completamente separadas do repositório público. É como publicar a planta de uma casa, mas manter os segredos do cofre em outro lugar."</p>
+        </div>
+       </div>
+      </div><!-- FAQ 2 -->
+      <div class="faq-item bg-white rounded-xl border border-slate-200 overflow-hidden">
+       <button onclick="toggleFaq(this)" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-50 transition-colors"> <span class="font-semibold text-slate-800 pr-4">2. Como comprovamos que a docente desenvolveu o código?</span>
+        <svg class="w-5 h-5 text-slate-400 flex-shrink-0 faq-icon transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+        </svg></button>
+       <div class="faq-answer px-5 pb-0">
+        <div class="pb-4 pt-0 border-t border-slate-100">
+         <p class="text-slate-600 italic pt-4">"O GitHub mantém um registro imutável de cada alteração (commit) com data, hora e autor. Cada contribuição da docente está documentada de forma verificável, similar a um registro de cartório digital com carimbo de tempo."</p>
+        </div>
+       </div>
+      </div><!-- FAQ 3 -->
+      <div class="faq-item bg-white rounded-xl border border-slate-200 overflow-hidden">
+       <button onclick="toggleFaq(this)" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-50 transition-colors"> <span class="font-semibold text-slate-800 pr-4">3. A Verena substitui atendimento médico?</span>
+        <svg class="w-5 h-5 text-slate-400 flex-shrink-0 faq-icon transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+        </svg></button>
+       <div class="faq-answer px-5 pb-0">
+        <div class="pb-4 pt-0 border-t border-slate-100">
+         <p class="text-slate-600 italic pt-4">"Absolutamente não. A Verena é uma ferramenta educacional de apoio. Ela auxilia idosos e cuidadores a compreender informações de saúde, mas sempre orienta a consultar profissionais de saúde para diagnósticos e tratamentos."</p>
+        </div>
+       </div>
+      </div><!-- FAQ 4 -->
+      <div class="faq-item bg-white rounded-xl border border-slate-200 overflow-hidden">
+       <button onclick="toggleFaq(this)" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-50 transition-colors"> <span class="font-semibold text-slate-800 pr-4">4. Quais são os custos de manutenção do sistema?</span>
+        <svg class="w-5 h-5 text-slate-400 flex-shrink-0 faq-icon transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+        </svg></button>
+       <div class="faq-answer px-5 pb-0">
+        <div class="pb-4 pt-0 border-t border-slate-100">
+         <p class="text-slate-600 italic pt-4">"O projeto utiliza infraestrutura em nuvem com custos escaláveis. A hospedagem no Render oferece planos gratuitos para projetos acadêmicos, e a API do Gemini possui camada gratuita generosa para uso educacional."</p>
+        </div>
+       </div>
+      </div><!-- FAQ 5 -->
+      <div class="faq-item bg-white rounded-xl border border-slate-200 overflow-hidden">
+       <button onclick="toggleFaq(this)" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-50 transition-colors"> <span class="font-semibold text-slate-800 pr-4">5. Como a privacidade dos usuários é protegida?</span>
+        <svg class="w-5 h-5 text-slate-400 flex-shrink-0 faq-icon transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+        </svg></button>
+       <div class="faq-answer px-5 pb-0">
+        <div class="pb-4 pt-0 border-t border-slate-100">
+         <p class="text-slate-600 italic pt-4">"O sistema não armazena dados pessoais identificáveis. As conversas são processadas em tempo real e não são persistidas. Toda comunicação ocorre via HTTPS, garantindo criptografia ponta-a-ponta."</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section>
+   </main><!-- Notes Modal -->
+   <div id="notes-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm hidden z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+     <div class="sticky top-0 bg-gradient-to-r from-yellow-50 to-amber-50 border-b border-yellow-200 p-6 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+       <div class="w-10 h-10 bg-yellow-400 rounded-lg flex items-center justify-center">
+        📝
+       </div>
+       <h3 class="text-xl font-bold text-slate-800">Minhas Anotações</h3>
+      </div><button onclick="closeNotesModal()" class="text-slate-500 hover:text-slate-700 transition-colors">
+       <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+       </svg></button>
+     </div>
+     <div class="p-6"><textarea id="notes-textarea" placeholder="Digite suas anotações aqui... Você pode copiar e colar informações do documento, adicionar comentários pessoais ou destacar pontos importantes." class="w-full h-64 p-4 border-2 border-yellow-200 rounded-xl focus:border-yellow-400 focus:outline-none resize-vertical font-body text-slate-800"></textarea>
+      <div class="flex gap-3 mt-4 flex-wrap"><button onclick="saveNotes()" class="flex-1 min-w-[120px] px-4 py-2 bg-yellow-400 text-slate-800 rounded-lg font-semibold hover:bg-yellow-500 transition-all"> 💾 Salvar </button> <button onclick="clearNotes()" class="flex-1 min-w-[120px] px-4 py-2 bg-red-100 text-red-700 rounded-lg font-semibold hover:bg-red-200 transition-all"> 🗑️ Limpar </button> <button onclick="downloadNotesAsText()" class="flex-1 min-w-[120px] px-4 py-2 bg-blue-100 text-blue-700 rounded-lg font-semibold hover:bg-blue-200 transition-all"> 📄 Baixar TXT </button> <button onclick="downloadNotesAsPDF()" class="flex-1 min-w-[120px] px-4 py-2 bg-purple-100 text-purple-700 rounded-lg font-semibold hover:bg-purple-200 transition-all"> 📕 Baixar PDF </button>
+      </div>
+      <div id="notes-status" class="text-sm text-slate-600 mt-3 text-center"></div>
+     </div>
+    </div>
+   </div><!-- Footer -->
+   <footer class="bg-slate-800 text-slate-400 py-8 px-6">
+    <div class="max-w-4xl mx-auto text-center">
+     <div class="flex items-center justify-center gap-2 mb-3">
+      <div class="w-8 h-8 bg-emerald-500/20 rounded-lg flex items-center justify-center">
+       <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+       </svg>
+      </div><span class="text-emerald-400 font-medium">Projeto Verena</span>
+     </div>
+     <p class="text-sm">Dossiê Técnico para apresentação institucional</p>
+     <p class="text-xs mt-2 text-slate-500">Documento preparado para fins acadêmicos e institucionais</p>
+    </div>
+   </footer>
+  </div>
+  <script>
+        // Default configuration
+        const defaultConfig = {
+            main_title: 'Verena: Anatomia Digital e Defesa Técnica',
+            subtitle: 'Este guia resume os fundamentos tecnológicos do projeto para suporte em reuniões de alta gestão.',
+            legal_section_title: 'Dimensão Jurídica da Verena',
+            legal_section_subtitle: 'Como o código protege direitos fundamentais e previne violações legais',
+            background_color: '#f8fafc',
+            header_color: '#047857',
+            text_color: '#1e293b',
+            accent_color: '#10b981',
+            card_color: '#ffffff'
+        };
+
+        // Notes functions
+        function openNotesModal() {
+            const modal = document.getElementById('notes-modal');
+            const textarea = document.getElementById('notes-textarea');
+            const saved = localStorage.getItem('verena_notes');
+            if (saved) {
+                textarea.value = saved;
+            }
+            modal.classList.remove('hidden');
+        }
+
+        function closeNotesModal() {
+            const modal = document.getElementById('notes-modal');
+            modal.classList.add('hidden');
+        }
+
+        function saveNotes() {
+            const textarea = document.getElementById('notes-textarea');
+            const notes = textarea.value;
+            localStorage.setItem('verena_notes', notes);
+            const status = document.getElementById('notes-status');
+            status.textContent = '✅ Anotações salvas com sucesso!';
+            status.style.color = '#10b981';
+            setTimeout(() => {
+                status.textContent = '';
+            }, 3000);
+        }
+
+        function clearNotes() {
+            if (confirm('Tem certeza que deseja limpar todas as anotações?')) {
+                document.getElementById('notes-textarea').value = '';
+                localStorage.removeItem('verena_notes');
+                const status = document.getElementById('notes-status');
+                status.textContent = '🗑️ Anotações limpas';
+                status.style.color = '#ef4444';
+                setTimeout(() => {
+                    status.textContent = '';
+                }, 2000);
+            }
+        }
+
+        function downloadNotesAsText() {
+            const textarea = document.getElementById('notes-textarea');
+            const notes = textarea.value;
+            if (!notes.trim()) {
+                alert('Nenhuma anotação para baixar!');
+                return;
+            }
+            const element = document.createElement('a');
+            const file = new Blob([notes], { type: 'text/plain;charset=utf-8' });
+            element.href = URL.createObjectURL(file);
+            element.download = `Verena_Anotacoes_${new Date().toLocaleDateString().replace(/\//g, '-')}.txt`;
+            document.body.appendChild(element);
+            element.click();
+            document.body.removeChild(element);
+        }
+
+        function downloadNotesAsPDF() {
+            const textarea = document.getElementById('notes-textarea');
+            const notes = textarea.value;
+            if (!notes.trim()) {
+                alert('Nenhuma anotação para baixar!');
+                return;
+            }
+
+            const printWindow = window.open('', '', 'height=600,width=800');
+            const htmlContent = `
+                <!DOCTYPE html>
+                <html lang="pt-br">
+                <head>
+                    <meta charset="UTF-8">
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                    <title>Minhas Anotações - Verena</title>
+                    <link rel="preconnect" href="https://fonts.googleapis.com">
+                    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+                    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+                    <style>
+                        * { margin: 0; padding: 0; box-sizing: border-box; }
+                        body { 
+                            font-family: 'Source Sans 3', system-ui, sans-serif; 
+                            color: #1e293b;
+                            line-height: 1.8;
+                            padding: 40px;
+                            background: white;
+                        }
+                        .pdf-header {
+                            border-bottom: 4px solid #fcd34d;
+                            padding-bottom: 30px;
+                            margin-bottom: 40px;
+                            text-align: center;
+                        }
+                        h1 { 
+                            font-family: 'Playfair Display', Georgia, serif;
+                            font-size: 2.8em; 
+                            color: #92400e;
+                            margin-bottom: 10px;
+                        }
+                        .subtitle { 
+                            font-size: 1.1em; 
+                            color: #78350f;
+                            margin-bottom: 15px;
+                        }
+                        .generated-date {
+                            font-size: 0.95em;
+                            color: #b45309;
+                            margin-top: 15px;
+                        }
+                        .notes-content {
+                            background: #fffbeb;
+                            border: 2px solid #fcd34d;
+                            padding: 30px;
+                            border-radius: 10px;
+                            white-space: pre-wrap;
+                            word-wrap: break-word;
+                            font-size: 1em;
+                            line-height: 1.8;
+                            min-height: 300px;
+                        }
+                        .meta-info {
+                            margin-top: 40px;
+                            padding-top: 20px;
+                            border-top: 1px solid #fcd34d;
+                            text-align: center;
+                            color: #92400e;
+                            font-size: 0.9em;
+                        }
+                        @media print {
+                            body { padding: 20px; }
+                        }
+                    </style>
+                </head>
+                <body>
+                    <div class="pdf-header">
+                        <h1>📝 Minhas Anotações</h1>
+                        <div class="subtitle">Dossiê Técnico Verena</div>
+                        <div class="generated-date">
+                            📅 Gerado em: ${new Date().toLocaleDateString('pt-BR', { 
+                                year: 'numeric', 
+                                month: 'long', 
+                                day: 'numeric'
+                            })} às ${new Date().toLocaleTimeString('pt-BR', {
+                                hour: '2-digit',
+                                minute: '2-digit'
+                            })}
+                        </div>
+                    </div>
+                    
+                    <div class="notes-content">${notes.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</div>
+                    
+                    <div class="meta-info">
+                        <p>Projeto Verena © 2024</p>
+                        <p>Anotações pessoais - Documento confidencial</p>
+                    </div>
+                </body>
+                </html>
+            `;
+            
+            printWindow.document.write(htmlContent);
+            printWindow.document.close();
+            
+            setTimeout(() => {
+                printWindow.print();
+            }, 500);
+        }
+
+        function printToPDF() {
+            const printWindow = window.open('', '', 'height=600,width=800');
+            
+            // Collect all content
+            const mainContent = document.querySelector('main').innerHTML;
+            const title = document.getElementById('main-title').textContent;
+            const subtitle = document.getElementById('subtitle').textContent;
+            const notes = document.getElementById('notes-textarea').value;
+            
+            // Build PDF content
+            const htmlContent = `
+                <!DOCTYPE html>
+                <html lang="pt-br">
+                <head>
+                    <meta charset="UTF-8">
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                    <title>Dossiê Verena - PDF</title>
+                    <link rel="preconnect" href="https://fonts.googleapis.com">
+                    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+                    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+                    <style>
+                        * { margin: 0; padding: 0; box-sizing: border-box; }
+                        body { 
+                            font-family: 'Source Sans 3', system-ui, sans-serif; 
+                            color: #1e293b;
+                            line-height: 1.6;
+                            padding: 20px;
+                        }
+                        .pdf-header {
+                            border-bottom: 3px solid #047857;
+                            padding-bottom: 20px;
+                            margin-bottom: 30px;
+                        }
+                        h1 { 
+                            font-family: 'Playfair Display', Georgia, serif;
+                            font-size: 2.5em; 
+                            color: #047857;
+                            margin-bottom: 10px;
+                        }
+                        .subtitle { 
+                            font-size: 1.1em; 
+                            color: #64748b;
+                            margin-bottom: 10px;
+                        }
+                        .generated-date {
+                            font-size: 0.9em;
+                            color: #94a3b8;
+                            margin-top: 10px;
+                        }
+                        h2 { 
+                            font-family: 'Playfair Display', Georgia, serif;
+                            font-size: 1.8em;
+                            color: #047857;
+                            margin-top: 30px;
+                            margin-bottom: 15px;
+                            border-left: 4px solid #10b981;
+                            padding-left: 15px;
+                            page-break-after: avoid;
+                        }
+                        h3 { 
+                            font-size: 1.3em; 
+                            color: #334155;
+                            margin-top: 20px;
+                            margin-bottom: 10px;
+                        }
+                        .tech-card {
+                            background: #f8fafc;
+                            border-left: 4px solid #10b981;
+                            padding: 15px;
+                            margin: 10px 0;
+                            border-radius: 5px;
+                        }
+                        .tech-card h3 { margin-top: 0; }
+                        .notes-section {
+                            background: #fef3c7;
+                            border: 2px solid #fcd34d;
+                            padding: 20px;
+                            border-radius: 8px;
+                            margin: 30px 0;
+                            page-break-inside: avoid;
+                        }
+                        .notes-section h3 { color: #92400e; margin-top: 0; }
+                        .notes-content {
+                            background: white;
+                            padding: 15px;
+                            border-radius: 5px;
+                            white-space: pre-wrap;
+                            word-wrap: break-word;
+                            font-size: 0.95em;
+                        }
+                        table { 
+                            width: 100%; 
+                            border-collapse: collapse;
+                            margin: 15px 0;
+                        }
+                        table td, table th { 
+                            padding: 10px; 
+                            border: 1px solid #e2e8f0;
+                        }
+                        table th { 
+                            background: #047857; 
+                            color: white;
+                        }
+                        .legal-box {
+                            background: #fee2e2;
+                            border-left: 4px solid #dc2626;
+                            padding: 15px;
+                            margin: 15px 0;
+                            border-radius: 5px;
+                        }
+                        .code-block {
+                            background: #1e293b;
+                            color: #10b981;
+                            padding: 15px;
+                            border-radius: 5px;
+                            font-family: 'Courier New', monospace;
+                            font-size: 0.9em;
+                            overflow-x: auto;
+                            margin: 10px 0;
+                        }
+                        @media print {
+                            body { padding: 0; }
+                            .page-break { page-break-before: always; }
+                        }
+                    </style>
+                </head>
+                <body>
+                    <div class="pdf-header">
+                        <h1>${title}</h1>
+                        <div class="subtitle">${subtitle}</div>
+                        <div class="generated-date">
+                            📅 Documento gerado em: ${new Date().toLocaleDateString('pt-BR', { 
+                                year: 'numeric', 
+                                month: 'long', 
+                                day: 'numeric',
+                                hour: '2-digit',
+                                minute: '2-digit'
+                            })}
+                        </div>
+                    </div>
+                    
+                    ${mainContent}
+                    
+                    ${notes.trim() ? `
+                    <div class="page-break"></div>
+                    <div class="notes-section">
+                        <h3>📝 Anotações Pessoais</h3>
+                        <div class="notes-content">${notes}</div>
+                    </div>
+                    ` : ''}
+                    
+                    <footer style="margin-top: 40px; padding-top: 20px; border-top: 1px solid #e2e8f0; text-align: center; color: #94a3b8; font-size: 0.9em;">
+                        <p>Dossiê Técnico Verena © 2024</p>
+                        <p>Documento de uso institucional - Confidencial</p>
+                    </footer>
+                </body>
+                </html>
+            `;
+            
+            printWindow.document.write(htmlContent);
+            printWindow.document.close();
+            
+            // Wait for content to load before printing
+            setTimeout(() => {
+                printWindow.print();
+            }, 500);
+        }
+
+        // Toggle FAQ answer visibility
+        function toggleFaq(button) {
+            const answer = button.nextElementSibling;
+            const icon = button.querySelector('.faq-icon');
+            const isOpen = answer.classList.contains('open');
+            
+            // Close all other FAQs
+            document.querySelectorAll('.faq-answer').forEach(a => {
+                a.classList.remove('open');
+            });
+            document.querySelectorAll('.faq-icon').forEach(i => {
+                i.style.transform = 'rotate(0deg)';
+            });
+            
+            // Toggle current FAQ
+            if (!isOpen) {
+                answer.classList.add('open');
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        // Toggle Legal FAQ answer visibility
+        function toggleLegalFaq(button) {
+            const answer = button.nextElementSibling;
+            const icon = button.querySelector('.legal-icon');
+            const isOpen = answer.classList.contains('open');
+            
+            // Close all other Legal FAQs
+            document.querySelectorAll('#legal .faq-answer').forEach(a => {
+                a.classList.remove('open');
+            });
+            document.querySelectorAll('#legal .legal-icon').forEach(i => {
+                i.style.transform = 'rotate(0deg)';
+            });
+            
+            // Toggle current Legal FAQ
+            if (!isOpen) {
+                answer.classList.add('open');
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        // Smooth scroll to section
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        // Initialize Element SDK
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig: defaultConfig,
+                onConfigChange: async (config) => {
+                    const titleEl = document.getElementById('main-title');
+                    const subtitleEl = document.getElementById('subtitle');
+                    const legalTitleEl = document.getElementById('legal-section-title');
+                    const legalSubtitleEl = document.getElementById('legal-section-subtitle');
+                    
+                    if (titleEl) {
+                        titleEl.textContent = config.main_title || defaultConfig.main_title;
+                    }
+                    if (subtitleEl) {
+                        subtitleEl.textContent = config.subtitle || defaultConfig.subtitle;
+                    }
+                    if (legalTitleEl) {
+                        legalTitleEl.textContent = config.legal_section_title || defaultConfig.legal_section_title;
+                    }
+                    if (legalSubtitleEl) {
+                        legalSubtitleEl.textContent = config.legal_section_subtitle || defaultConfig.legal_section_subtitle;
+                    }
+                },
+                mapToCapabilities: (config) => ({
+                    recolorables: [
+                        {
+                            get: () => config.background_color || defaultConfig.background_color,
+                            set: (value) => {
+                                config.background_color = value;
+                                window.elementSdk.setConfig({ background_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.card_color || defaultConfig.card_color,
+                            set: (value) => {
+                                config.card_color = value;
+                                window.elementSdk.setConfig({ card_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.text_color || defaultConfig.text_color,
+                            set: (value) => {
+                                config.text_color = value;
+                                window.elementSdk.setConfig({ text_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.header_color || defaultConfig.header_color,
+                            set: (value) => {
+                                config.header_color = value;
+                                window.elementSdk.setConfig({ header_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.accent_color || defaultConfig.accent_color,
+                            set: (value) => {
+                                config.accent_color = value;
+                                window.elementSdk.setConfig({ accent_color: value });
+                            }
+                        }
+                    ],
+                    borderables: [],
+                    fontEditable: undefined,
+                    fontSizeable: undefined
+                }),
+                mapToEditPanelValues: (config) => new Map([
+                    ['main_title', config.main_title || defaultConfig.main_title],
+                    ['subtitle', config.subtitle || defaultConfig.subtitle],
+                    ['legal_section_title', config.legal_section_title || defaultConfig.legal_section_title],
+                    ['legal_section_subtitle', config.legal_section_subtitle || defaultConfig.legal_section_subtitle]
+                ])
+            });
+        }
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9d96e0bc67846b21',t:'MTc3MzAyNTczNS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+         </html>
